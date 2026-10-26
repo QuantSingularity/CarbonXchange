@@ -2,6 +2,17 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import {
   ArrowLeft,
   MapPin,
   CalendarRange,
@@ -337,14 +348,36 @@ export function ProjectDetail() {
                     </TableCell>
                     <TableCell className="text-right">
                       {c.is_available && (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          disabled={retiringId === c.id}
-                          onClick={() => handleRetire(c.id)}
-                        >
-                          Retire
-                        </Button>
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              disabled={retiringId === c.id}
+                            >
+                              Retire
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>
+                                Retire this credit?
+                              </AlertDialogTitle>
+                              <AlertDialogDescription>
+                                Retiring {c.serial_number} permanently removes
+                                it from circulation. This cannot be undone.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction
+                                onClick={() => handleRetire(c.id)}
+                              >
+                                Retire credit
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
                       )}
                     </TableCell>
                   </TableRow>

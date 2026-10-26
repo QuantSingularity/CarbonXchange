@@ -263,6 +263,8 @@ export function Admin() {
                                 variant="ghost"
                                 onClick={() => handleUnlock(u.id)}
                                 disabled={updatingId === u.id}
+                                aria-label={`Unlock ${u.full_name}`}
+                                title="Unlock account"
                               >
                                 <Unlock className="h-4 w-4" />
                               </Button>

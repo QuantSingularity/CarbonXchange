@@ -44,6 +44,13 @@ export function Transactions() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
+  // RFC 4180 quoting so commas, quotes and newlines in values cannot
+  // corrupt the exported file.
+  const csvCell = (value: unknown) => {
+    const text = String(value ?? "");
+    return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+
   const exportCsv = () => {
     const header = [
       "Trade ID",
@@ -65,7 +72,9 @@ export function Transactions() {
       t.executed_at,
       t.settlement_date ?? "",
     ]);
-    const csv = [header, ...rows].map((r) => r.join(",")).join("\n");
+    const csv = [header, ...rows]
+      .map((r) => r.map(csvCell).join(","))
+      .join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
