@@ -283,4 +283,4 @@ order = risk_mgr.place_safe_order(
 
 - Review [API Reference](../API.md) for complete trading capabilities
 - See [Feature Matrix](../FEATURE_MATRIX.md) for all trading features
-- Check [Troubleshooting](../TROUBLESHOOTING.md) for common trading issues
+- Check [Troubleshooting](../troubleshooting.md) for common trading issues

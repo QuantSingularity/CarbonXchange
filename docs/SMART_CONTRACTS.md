@@ -82,5 +82,5 @@ optional environment variables (`FEE_RECIPIENT_ADDRESS`,
 
 ## See Also
 
-- [Blockchain Integration](ARCHITECTURE.md#blockchain-layer)
+- [Blockchain Integration](architecture.md#5-blockchain-layer)
 - [Configuration](CONFIGURATION.md#blockchain-configuration)

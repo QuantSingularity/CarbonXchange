@@ -6,7 +6,7 @@ Complete reference for CarbonXchange command-line interface tools and automation
 
 - [Overview](#overview)
 - [Installation](#installation)
-- [CLI Commands](#cli-commands)
+- [CLI Commands](#cli-commands-summary)
 - [Environment Manager](#environment-manager)
 - [Service Orchestrator](#service-orchestrator)
 - [Test Runner](#test-runner)
@@ -21,7 +21,7 @@ CarbonXchange provides a comprehensive set of CLI tools located in the `scripts/
 
 **Script Organization:**
 
-```
+```text
 scripts/
 ├── dev_env/          # Environment setup and management
 ├── orchestration/    # Service control and monitoring
@@ -63,6 +63,8 @@ source ~/.bashrc
 | `cx_version.sh`              | Version management               | `./cx_version.sh --current`          |
 | `cx_lint_all.sh`             | Run code linters                 | `./cx_lint_all.sh`                   |
 | `cx_run_dev.sh`              | Quick start development          | `./cx_run_dev.sh`                    |
+| `cx_setup_env.sh`            | One-command environment setup    | `./cx_setup_env.sh`                  |
+| `cx_release.sh`              | Bump version, build and tag      | `./cx_release.sh patch staging`      |
 
 ## Environment Manager
 
@@ -107,7 +109,7 @@ This will:
 
 Output example:
 
-```
+```text
 ✓ Python 3.9.7 installed
 ✓ Node.js 16.13.0 installed
 ✓ npm 8.1.0 installed
@@ -169,7 +171,7 @@ cd scripts/orchestration
 
 Output example:
 
-```
+```text
 backend: RUNNING (PID: 12345)
 blockchain: RUNNING (PID: 12346)
 web_frontend: RUNNING (PID: 12347)
@@ -242,7 +244,7 @@ cd scripts/testing
 
 Output example:
 
-```
+```text
 Running CarbonXchange Tests
 ============================
 
@@ -306,7 +308,7 @@ cd scripts/deployment
 
 Output:
 
-```
+```text
 ⚠️  WARNING: Deploying to PRODUCTION environment
 Current version: 1.0.0
 New version: 1.0.1
@@ -350,14 +352,14 @@ Manage database backups, restores, and data operations.
 
 ### Commands
 
-| Command   | Arguments        | Description             | Example                                                     |
-| --------- | ---------------- | ----------------------- | ----------------------------------------------------------- |
-| `backup`  | [filename]       | Backup database         | `./cx_data_manager.sh backup`                               |
-| `restore` | <filename>       | Restore from backup     | `./cx_data_manager.sh restore backup.sql`                   |
-| `export`  | <type> <options> | Export data             | `./cx_data_manager.sh export market-data --output data.csv` |
-| `import`  | <type> <file>    | Import data             | `./cx_data_manager.sh import seed-data data.json`           |
-| `migrate` | -                | Run database migrations | `./cx_data_manager.sh migrate`                              |
-| `seed`    | -                | Seed test data          | `./cx_data_manager.sh seed`                                 |
+| Command   | Arguments          | Description             | Example                                                     |
+| --------- | ------------------ | ----------------------- | ----------------------------------------------------------- |
+| `backup`  | [filename]         | Backup database         | `./cx_data_manager.sh backup`                               |
+| `restore` | `<filename>`       | Restore from backup     | `./cx_data_manager.sh restore backup.sql`                   |
+| `export`  | `<type> <options>` | Export data             | `./cx_data_manager.sh export market-data --output data.csv` |
+| `import`  | `<type> <file>`    | Import data             | `./cx_data_manager.sh import seed-data data.json`           |
+| `migrate` | -                  | Run database migrations | `./cx_data_manager.sh migrate`                              |
+| `seed`    | -                  | Seed test data          | `./cx_data_manager.sh seed`                                 |
 
 ### Usage Examples
 
@@ -506,7 +508,32 @@ This script:
 3. Runs database migrations
 4. Starts backend API
 5. Starts frontend dev server
-6. Opens browser to http://localhost:3000
+6. Opens browser to `http://localhost:3000`
+
+### Environment Setup Wrapper
+
+**Script**: `scripts/dev_env/cx_setup_env.sh`
+
+Thin wrapper that runs `cx_env_manager.sh setup`. It takes no arguments and exits non-zero if the environment manager is missing or the setup fails.
+
+```bash
+./scripts/dev_env/cx_setup_env.sh
+```
+
+### Release Automation
+
+**Script**: `scripts/deployment/cx_release.sh`
+
+Automate a release: it checks for uncommitted changes, bumps the version with `cx_version.sh`, runs `cx_deploy.sh build <environment>`, commits the `VERSION` file, and creates an annotated `v<version>` git tag. Pushing is left to you (`git push && git push --tags`).
+
+| Argument        | Description                 |
+| --------------- | --------------------------- |
+| `<type>`        | `patch`, `minor` or `major` |
+| `<environment>` | `dev`, `staging` or `prod`  |
+
+```bash
+./scripts/deployment/cx_release.sh patch staging
+```
 
 ## Environment Variables
 
@@ -559,4 +586,4 @@ cx-test         # Run tests
 - Review [Usage Guide](USAGE.md) for common workflows
 - Check [API Reference](API.md) for endpoint details
 - See [Configuration](CONFIGURATION.md) for environment variables
-- Read [Troubleshooting](TROUBLESHOOTING.md) for script issues
+- Read [Troubleshooting](troubleshooting.md) for script issues

@@ -10,7 +10,7 @@ metadata:
     version: "{{ .Values.frontend.image.tag }}"
     environment: "{{ .Values.environment }}"
 spec:
-  replicas: { { .Values.frontend.replicas } }
+  replicas: {{ .Values.frontend.replicas }}
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -58,7 +58,7 @@ spec:
           imagePullPolicy: "{{ .Values.frontend.image.pullPolicy }}"
           ports:
             - name: http
-              containerPort: { { .Values.frontend.containerPort } }
+              containerPort: {{ .Values.frontend.containerPort }}
               protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false
@@ -86,7 +86,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /
-              port: { { .Values.frontend.containerPort } }
+              port: {{ .Values.frontend.containerPort }}
             initialDelaySeconds: 30
             periodSeconds: 10
             timeoutSeconds: 5
@@ -95,7 +95,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /
-              port: { { .Values.frontend.containerPort } }
+              port: {{ .Values.frontend.containerPort }}
             initialDelaySeconds: 5
             periodSeconds: 5
             timeoutSeconds: 3

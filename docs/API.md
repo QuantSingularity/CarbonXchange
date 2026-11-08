@@ -96,14 +96,14 @@ Register a new user account.
 
 **Parameters:**
 
-| Name         | Type   | Required? | Default | Description                                                  | Example            |
-| ------------ | ------ | :-------: | :-----: | ------------------------------------------------------------ | ------------------ |
-| email        | string |    Yes    |    -    | User email address                                           | "user@example.com" |
-| password     | string |    Yes    |    -    | Password (min 8 chars, uppercase, lowercase, number, symbol) | "SecureP@ss123"    |
-| full_name    | string |    Yes    |    -    | User's full name                                             | "John Doe"         |
-| user_type    | string |    Yes    |    -    | User type: individual, corporate, issuer, admin              | "individual"       |
-| company_name | string |    No     |  null   | Company name (required for corporate)                        | "Acme Corp"        |
-| phone        | string |    No     |  null   | Phone number                                                 | "+1234567890"      |
+| Name         | Type   | Required? | Default | Description                                                  | Example              |
+| ------------ | ------ | :-------: | :-----: | ------------------------------------------------------------ | -------------------- |
+| email        | string |    Yes    |    -    | User email address                                           | `"user@example.com"` |
+| password     | string |    Yes    |    -    | Password (min 8 chars, uppercase, lowercase, number, symbol) | "SecureP@ss123"      |
+| full_name    | string |    Yes    |    -    | User's full name                                             | "John Doe"           |
+| user_type    | string |    Yes    |    -    | User type: individual, corporate, issuer, admin              | "individual"         |
+| company_name | string |    No     |  null   | Company name (required for corporate)                        | "Acme Corp"          |
+| phone        | string |    No     |  null   | Phone number                                                 | "+1234567890"        |
 
 **Request Example:**
 
@@ -143,11 +143,11 @@ Authenticate user and receive JWT tokens.
 
 **Parameters:**
 
-| Name     | Type   | Required? | Default | Description         | Example            |
-| -------- | ------ | :-------: | :-----: | ------------------- | ------------------ |
-| email    | string |    Yes    |    -    | User email          | "user@example.com" |
-| password | string |    Yes    |    -    | User password       | "SecureP@ss123"    |
-| mfa_code | string |    No     |  null   | MFA code if enabled | "123456"           |
+| Name     | Type   | Required? | Default | Description         | Example              |
+| -------- | ------ | :-------: | :-----: | ------------------- | -------------------- |
+| email    | string |    Yes    |    -    | User email          | `"user@example.com"` |
+| password | string |    Yes    |    -    | User password       | "SecureP@ss123"      |
+| mfa_code | string |    No     |  null   | MFA code if enabled | "123456"             |
 
 **Request Example:**
 
@@ -916,4 +916,4 @@ print(f"Portfolio value: ${portfolio['portfolio']['total_value']}")
 - Review [Examples](examples/) for more detailed use cases
 - Check [CLI Reference](CLI.md) for command-line tools
 - See [Configuration](CONFIGURATION.md) for advanced settings
-- Read [Troubleshooting](TROUBLESHOOTING.md) for common API issues
+- Read [Troubleshooting](troubleshooting.md) for common API issues

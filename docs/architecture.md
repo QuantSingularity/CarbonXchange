@@ -13,7 +13,7 @@ CarbonXchange platform architecture, system design, and component interactions.
 
 ## High-Level Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                         Client Layer                                     │
 │  ┌─────────────┐  ┌──────────────┐  ┌──────────────┐                  │
@@ -134,7 +134,7 @@ class TradingService:
 
 ### 4. Data Layer
 
-**PostgreSQL Database**
+#### PostgreSQL Database
 
 - Primary data store
 - User accounts, orders, trades
@@ -169,7 +169,7 @@ Portfolio
 └── Relationships: User, PortfolioHoldings
 ```
 
-**Redis Cache**
+#### Redis Cache
 
 - Session storage
 - Rate limiting counters
@@ -180,7 +180,7 @@ Portfolio
 
 **Smart Contracts** (`code/blockchain/contracts/`)
 
-```
+```text
 Smart Contract Architecture:
 
 ┌─────────────────────────────────────────┐
@@ -237,7 +237,7 @@ Smart Contract Architecture:
 
 ### Order Execution Flow
 
-```
+```text
 User → API Gateway → Backend API
             │
             ├─→ Authentication (JWT validation)
@@ -270,7 +270,7 @@ User → API Gateway → Backend API
 
 ### Authentication Flow
 
-```
+```text
 1. User Login Request
    ↓
 2. Validate credentials (bcrypt hash comparison)
@@ -298,7 +298,7 @@ User → API Gateway → Backend API
 
 ### Backend Technologies
 
-```python
+```text
 # Python Dependencies (requirements.txt)
 Flask==3.1.1              # Web framework
 SQLAlchemy==2.0.41        # ORM
@@ -342,7 +342,7 @@ pytest==7.4.3             # Testing framework
 
 ### Backend Module Structure
 
-```
+```text
 code/backend/
 ├── src/
 │   ├── __init__.py
@@ -393,7 +393,7 @@ code/backend/
 
 ### Development Environment
 
-```
+```text
 ┌─────────────────────────────────────────┐
 │   Developer Machine                      │
 │  ┌───────────────────────────────────┐  │
@@ -407,7 +407,7 @@ code/backend/
 
 ### Production Architecture (Kubernetes)
 
-```
+```text
 ┌────────────────────────────────────────────────────────────┐
 │                    Load Balancer (Cloud)                    │
 └──────────────────────────┬─────────────────────────────────┘
@@ -450,7 +450,7 @@ code/backend/
 
 ## Monitoring and Observability
 
-```
+```text
 Application
     ├─→ Logs → CloudWatch / ELK Stack
     ├─→ Metrics → Prometheus → Grafana
@@ -474,4 +474,4 @@ Application
 - Review [API Reference](API.md) for endpoint details
 - Check [Feature Matrix](FEATURE_MATRIX.md) for component mapping
 - See [Configuration](CONFIGURATION.md) for deployment settings
-- Read [Contributing](CONTRIBUTING.md) for development guidelines
+- Read [Contributing](contributing.md) for development guidelines

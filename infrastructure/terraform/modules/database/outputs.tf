@@ -251,7 +251,7 @@ output "security_configuration" {
     publicly_accessible             = aws_db_instance.main.publicly_accessible
     ca_cert_identifier              = aws_db_instance.main.ca_cert_identifier
     performance_insights_enabled    = aws_db_instance.main.performance_insights_enabled
-    monitoring_interval    = aws_db_instance.main.monitoring_interval
+    monitoring_interval             = aws_db_instance.main.monitoring_interval
     enabled_cloudwatch_logs_exports = aws_db_instance.main.enabled_cloudwatch_logs_exports
   }
 }
@@ -269,7 +269,7 @@ output "compliance_status" {
     multi_az_enabled               = aws_db_instance.main.multi_az
     deletion_protection_enabled    = aws_db_instance.main.deletion_protection
     performance_monitoring_enabled = aws_db_instance.main.performance_insights_enabled
-    monitoring_enabled    = aws_db_instance.main.monitoring_interval > 0
+    monitoring_enabled             = aws_db_instance.main.monitoring_interval > 0
     secrets_management_enabled     = true
     network_isolation_enabled      = !aws_db_instance.main.publicly_accessible
   }
@@ -286,7 +286,7 @@ output "performance_configuration" {
     iops                                  = aws_db_instance.main.iops
     performance_insights_enabled          = aws_db_instance.main.performance_insights_enabled
     performance_insights_retention_period = aws_db_instance.main.performance_insights_retention_period
-    monitoring_interval          = aws_db_instance.main.monitoring_interval
+    monitoring_interval                   = aws_db_instance.main.monitoring_interval
     read_replica_count                    = var.create_read_replica ? var.read_replica_count : 0
     proxy_enabled                         = var.create_db_proxy
   }
@@ -327,7 +327,7 @@ output "monitoring_endpoints" {
   value = {
     cloudwatch_logs              = [for log_group in aws_cloudwatch_log_group.database_logs : log_group.name]
     performance_insights_enabled = aws_db_instance.main.performance_insights_enabled
-    monitoring_enabled  = aws_db_instance.main.monitoring_interval > 0
+    monitoring_enabled           = aws_db_instance.main.monitoring_interval > 0
     metrics_namespace            = "AWS/RDS"
     primary_instance_id          = aws_db_instance.main.identifier
     read_replica_ids             = var.create_read_replica ? aws_db_instance.read_replica[*].identifier : []

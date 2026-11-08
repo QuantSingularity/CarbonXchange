@@ -454,5 +454,5 @@ SENTRY_DSN=https://xxx@sentry.io/xxx
 
 - Review [Installation Guide](INSTALLATION.md) for setup instructions
 - See [API Reference](API.md) for endpoint configuration
-- Check [Troubleshooting](TROUBLESHOOTING.md) for configuration issues
-- Read [Security Best Practices](#) for hardening guidance
+- Check [Troubleshooting](troubleshooting.md) for configuration issues
+- Read [Security Best Practices](../infrastructure/README.md#security-best-practices) for hardening guidance

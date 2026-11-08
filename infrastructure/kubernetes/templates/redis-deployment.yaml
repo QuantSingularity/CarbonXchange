@@ -9,7 +9,7 @@ metadata:
     tier: cache
     environment: "{{ .Values.environment }}"
 spec:
-  replicas: { { .Values.redis.replicas } }
+  replicas: {{ .Values.redis.replicas }}
   selector:
     matchLabels:
       app: "{{ .Values.appName }}-redis"
@@ -42,7 +42,7 @@ spec:
             - "$(REDIS_PASSWORD)"
           ports:
             - name: redis
-              containerPort: { { .Values.redis.containerPort } }
+              containerPort: {{ .Values.redis.containerPort }}
               protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false

@@ -17,7 +17,7 @@ metadata:
     security.carbonxchange.io/scan-date: '{{ now | date "2006-01-02T15:04:05Z" }}'
     compliance.carbonxchange.io/data-classification: "confidential"
 spec:
-  replicas: { { .Values.backend.replicas } }
+  replicas: {{ .Values.backend.replicas }}
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -135,7 +135,7 @@ spec:
           imagePullPolicy: "{{ .Values.backend.image.pullPolicy }}"
           ports:
             - name: http
-              containerPort: { { .Values.backend.containerPort } }
+              containerPort: {{ .Values.backend.containerPort }}
               protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false
@@ -253,100 +253,30 @@ spec:
               path: '{{ .Values.backend.health.livenessPath | default "/api/health" }}'
               port: http
               scheme: HTTP
-            initialDelaySeconds:
-              {
-                {
-                  .Values.backend.health.livenessProbe.initialDelaySeconds | default 60,
-                },
-              }
-            periodSeconds:
-              {
-                {
-                  .Values.backend.health.livenessProbe.periodSeconds | default 30,
-                },
-              }
-            timeoutSeconds:
-              {
-                {
-                  .Values.backend.health.livenessProbe.timeoutSeconds | default 10,
-                },
-              }
-            failureThreshold:
-              {
-                {
-                  .Values.backend.health.livenessProbe.failureThreshold | default 3,
-                },
-              }
-            successThreshold:
-              {
-                {
-                  .Values.backend.health.livenessProbe.successThreshold | default 1,
-                },
-              }
+            initialDelaySeconds: {{ .Values.backend.health.livenessProbe.initialDelaySeconds | default 60 }}
+            periodSeconds: {{ .Values.backend.health.livenessProbe.periodSeconds | default 30 }}
+            timeoutSeconds: {{ .Values.backend.health.livenessProbe.timeoutSeconds | default 10 }}
+            failureThreshold: {{ .Values.backend.health.livenessProbe.failureThreshold | default 3 }}
+            successThreshold: {{ .Values.backend.health.livenessProbe.successThreshold | default 1 }}
           readinessProbe:
             httpGet:
               path: '{{ .Values.backend.health.readinessPath | default "/api/health" }}'
               port: http
               scheme: HTTP
-            initialDelaySeconds:
-              {
-                {
-                  .Values.backend.health.readinessProbe.initialDelaySeconds | default 30,
-                },
-              }
-            periodSeconds:
-              {
-                {
-                  .Values.backend.health.readinessProbe.periodSeconds | default 10,
-                },
-              }
-            timeoutSeconds:
-              {
-                {
-                  .Values.backend.health.readinessProbe.timeoutSeconds | default 5,
-                },
-              }
-            failureThreshold:
-              {
-                {
-                  .Values.backend.health.readinessProbe.failureThreshold | default 3,
-                },
-              }
-            successThreshold:
-              {
-                {
-                  .Values.backend.health.readinessProbe.successThreshold | default 1,
-                },
-              }
+            initialDelaySeconds: {{ .Values.backend.health.readinessProbe.initialDelaySeconds | default 30 }}
+            periodSeconds: {{ .Values.backend.health.readinessProbe.periodSeconds | default 10 }}
+            timeoutSeconds: {{ .Values.backend.health.readinessProbe.timeoutSeconds | default 5 }}
+            failureThreshold: {{ .Values.backend.health.readinessProbe.failureThreshold | default 3 }}
+            successThreshold: {{ .Values.backend.health.readinessProbe.successThreshold | default 1 }}
           startupProbe:
             httpGet:
               path: '{{ .Values.backend.health.startupPath | default "/api/health" }}'
               port: http
               scheme: HTTP
-            initialDelaySeconds:
-              {
-                {
-                  .Values.backend.health.startupProbe.initialDelaySeconds | default 10,
-                },
-              }
-            periodSeconds:
-              {
-                {
-                  .Values.backend.health.startupProbe.periodSeconds | default 5,
-                },
-              }
-            timeoutSeconds:
-              {
-                {
-                  .Values.backend.health.startupProbe.timeoutSeconds | default 1,
-                },
-              }
-            failureThreshold:
-              {
-                {
-                  .Values.backend.health.startupProbe.failureThreshold | default 60,
-                },
-              }
+            initialDelaySeconds: {{ .Values.backend.health.startupProbe.initialDelaySeconds | default 10 }}
+            periodSeconds: {{ .Values.backend.health.startupProbe.periodSeconds | default 5 }}
+            timeoutSeconds: {{ .Values.backend.health.startupProbe.timeoutSeconds | default 1 }}
+            failureThreshold: {{ .Values.backend.health.startupProbe.failureThreshold | default 60 }}
           volumeMounts:
             - name: tmp
               mountPath: /tmp

@@ -37,7 +37,7 @@ headers = {"Authorization": f"Bearer {access_token}"}
 
 **Expected Output:**
 
-```
+```text
 Registration Status: 201
 User ID: 1
 Access Token: eyJhbGciOiJIUzI1NiIs...
@@ -232,4 +232,4 @@ print(f"KYC Status: {profile['kyc_status']}")
 
 - See [Example 2](02-basic-trading.md) for trading operations
 - Review [API Reference](../API.md) for complete endpoint documentation
-- Check [Troubleshooting](../TROUBLESHOOTING.md) for common issues
+- Check [Troubleshooting](../troubleshooting.md) for common issues

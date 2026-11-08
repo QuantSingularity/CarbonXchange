@@ -8,7 +8,7 @@ BLOCKCHAIN_DIR="$SCRIPT_DIR"
 
 echo "Compiling blockchain contracts in $BLOCKCHAIN_DIR..."
 
-cd "$BLOCKCHAIN_DIR"
+cd "$BLOCKCHAIN_DIR" || exit 1
 
 # Prefer the project's local Truffle install (from package.json) and fall
 # back to a global install if present. This avoids requiring a global

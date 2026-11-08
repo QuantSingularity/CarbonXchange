@@ -641,4 +641,4 @@ kyc_status = response.json()["status"]  # pending, approved, rejected
 - Review [API Reference](API.md) for complete endpoint documentation
 - See [Examples](examples/) for more use cases
 - Check [Configuration](CONFIGURATION.md) for advanced settings
-- Read [Troubleshooting](TROUBLESHOOTING.md) for common issues
+- Read [Troubleshooting](troubleshooting.md) for common issues

@@ -509,7 +509,7 @@ variable "environment_config" {
     multi_az                     = bool
     deletion_protection          = bool
     performance_insights_enabled = bool
-    monitoring_interval = number
+    monitoring_interval          = number
   }))
   default = {
     dev = {
@@ -519,7 +519,7 @@ variable "environment_config" {
       multi_az                     = false
       deletion_protection          = false
       performance_insights_enabled = false
-      monitoring_interval = 0
+      monitoring_interval          = 0
     }
     staging = {
       instance_class               = "db.t3.small"
@@ -528,7 +528,7 @@ variable "environment_config" {
       multi_az                     = true
       deletion_protection          = true
       performance_insights_enabled = true
-      monitoring_interval = 60
+      monitoring_interval          = 60
     }
     prod = {
       instance_class               = "db.r5.large"
@@ -537,7 +537,7 @@ variable "environment_config" {
       multi_az                     = true
       deletion_protection          = true
       performance_insights_enabled = true
-      monitoring_interval = 60
+      monitoring_interval          = 60
     }
   }
 }

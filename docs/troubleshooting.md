@@ -176,7 +176,7 @@ curl -X POST http://localhost:5000/api/auth/refresh \
 
 4. Verify Authorization header format:
 
-```
+```text
 Authorization: Bearer <token>
 ```
 
@@ -225,7 +225,7 @@ CORS_ORIGINS=*
 
 1. Ensure wallet has sufficient balance for gas
 2. Get testnet tokens from faucet (Polygon Amoy):
-   - https://faucet.polygon.technology/
+   - <https://faucet.polygon.technology/>
 
 3. Reset nonce in MetaMask:
    - Settings → Advanced → Reset Account
@@ -257,7 +257,7 @@ const gasEstimate = await contract.methods.mint(...).estimateGas();
 **Solutions**:
 
 1. Verify Infura/Alchemy API key is correct
-2. Check network status: https://status.infura.io/
+2. Check network status: <https://status.infura.io/>
 3. Test provider URL:
 
 ```bash
@@ -383,7 +383,7 @@ If issues persist:
 
 1. Check logs: `tail -f carbonxchange.log`
 2. Enable debug mode (development only): `DEBUG=true`
-3. Search GitHub Issues: https://github.com/quantsingularity/CarbonXchange/issues
+3. Search GitHub Issues: <https://github.com/quantsingularity/CarbonXchange/issues>
 4. Create new issue with:
    - Environment details (OS, Python/Node version)
    - Error messages and stack traces

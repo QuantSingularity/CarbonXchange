@@ -186,7 +186,7 @@ When adding or modifying features, update relevant documentation:
 2. **Feature Matrix** (`docs/FEATURE_MATRIX.md`) - For new features
 3. **Configuration** (`docs/CONFIGURATION.md`) - For new config options
 4. **Examples** (`docs/examples/`) - Add usage examples
-5. **Architecture** (`docs/ARCHITECTURE.md`) - For architectural changes
+5. **Architecture** (`docs/architecture.md`) - For architectural changes
 
 ### Documentation Standards
 

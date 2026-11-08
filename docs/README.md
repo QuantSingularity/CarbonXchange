@@ -10,11 +10,14 @@ Welcome to the CarbonXchange platform documentation. This comprehensive guide wi
 4. [CLI Reference](CLI.md) - Command-line tools and scripts
 5. [Configuration](CONFIGURATION.md) - System configuration options
 6. [Feature Matrix](FEATURE_MATRIX.md) - Complete feature overview
-7. [Architecture](ARCHITECTURE.md) - System design and architecture
+7. [Architecture](architecture.md) - System design and architecture
 8. [Smart Contracts](SMART_CONTRACTS.md) - Blockchain contract documentation
 9. [Examples](examples/) - Practical usage examples
-10. [Contributing](CONTRIBUTING.md) - Contribution guidelines
-11. [Troubleshooting](TROUBLESHOOTING.md) - Common issues and solutions
+   - [User Registration](examples/01-user-registration.md)
+   - [Basic Trading](examples/02-basic-trading.md)
+   - [Advanced Trading](examples/03-advanced-trading.md)
+10. [Contributing](contributing.md) - Contribution guidelines
+11. [Troubleshooting](troubleshooting.md) - Common issues and solutions
 
 ## Quick Summary
 

@@ -11,8 +11,8 @@ spec:
   type: ClusterIP
   clusterIP: None
   ports:
-    - port: { { .Values.database.servicePort } }
-      targetPort: { { .Values.database.containerPort } }
+    - port: {{ .Values.database.servicePort }}
+      targetPort: {{ .Values.database.containerPort }}
       protocol: TCP
       name: postgresql
   selector:

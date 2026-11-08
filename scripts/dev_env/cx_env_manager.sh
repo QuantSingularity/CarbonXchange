@@ -282,6 +282,7 @@ setup_backend() {
     # Activate virtual environment
     local venv_activate="$PROJECT_ROOT/venv/bin/activate"
     if [ -f "$venv_activate" ]; then
+        # shellcheck source=/dev/null
         source "$venv_activate"
     else
         log "ERROR" "Virtual environment activation script not found at $venv_activate. Run setup_python first."

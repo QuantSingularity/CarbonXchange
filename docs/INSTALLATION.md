@@ -375,7 +375,7 @@ Open browser to `http://localhost:3000` - you should see the CarbonXchange dashb
 
 ### 4. Verify Blockchain Connection
 
-```bash
+```text
 cd code/blockchain
 npx truffle console --network development
 
@@ -413,7 +413,7 @@ npx truffle console --network development
 
 ## Troubleshooting
 
-If you encounter issues, see the [Troubleshooting Guide](TROUBLESHOOTING.md) or common problems below:
+If you encounter issues, see the [Troubleshooting Guide](troubleshooting.md) or common problems below:
 
 **Problem**: Python dependencies fail to install
 **Solution**: Ensure Python 3.8+ and pip are up to date: `pip install --upgrade pip`

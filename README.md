@@ -32,7 +32,7 @@ CarbonXchange demonstrates a carbon credit workflow across a real, runnable code
 
 ## Project Structure
 
-```
+```text
 CarbonXchange/
 ├── code/
 │   ├── backend/               # Flask service: API, auth, services, DB
@@ -95,7 +95,7 @@ This module is not imported anywhere in the backend, so there is currently no li
 
 ## Architecture
 
-```
+```text
 Clients
   ├── web-frontend (React)               ── HTTP/JSON ──┐
   └── mobile-frontend (React Native)     ── HTTP/JSON ──┤

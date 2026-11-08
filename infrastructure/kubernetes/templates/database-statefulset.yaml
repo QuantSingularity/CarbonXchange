@@ -10,7 +10,7 @@ metadata:
     environment: "{{ .Values.environment }}"
 spec:
   serviceName: "{{ .Values.appName }}-database"
-  replicas: { { .Values.database.replicas } }
+  replicas: {{ .Values.database.replicas }}
   selector:
     matchLabels:
       app: "{{ .Values.appName }}-database"
@@ -41,7 +41,7 @@ spec:
           imagePullPolicy: "{{ .Values.database.image.pullPolicy }}"
           ports:
             - name: postgresql
-              containerPort: { { .Values.database.containerPort } }
+              containerPort: {{ .Values.database.containerPort }}
               protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false

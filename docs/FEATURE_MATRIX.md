@@ -149,5 +149,5 @@ Complete overview of all CarbonXchange platform features, their implementation s
 
 - Review [API Reference](API.md) for endpoint details
 - Check [Examples](examples/) for feature usage
-- See [Architecture](ARCHITECTURE.md) for system design
-- Read [Contributing](CONTRIBUTING.md) to add new features
+- See [Architecture](architecture.md) for system design
+- Read [Contributing](contributing.md) to add new features

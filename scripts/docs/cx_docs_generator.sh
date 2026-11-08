@@ -71,6 +71,7 @@ generate_api_docs() {
         # Activate virtual environment
         local venv_activate="$PROJECT_ROOT/venv/bin/activate"
         if [ -f "$venv_activate" ]; then
+            # shellcheck source=/dev/null
             source "$venv_activate"
             log "INFO" "Activated Python virtual environment."
         else
@@ -151,6 +152,7 @@ EOF
             log "INFO" "Running backend tests for coverage report..."
             local venv_activate="$PROJECT_ROOT/venv/bin/activate"
             if [ -f "$venv_activate" ]; then
+                # shellcheck source=/dev/null
                 source "$venv_activate"
                 # Run pytest with coverage, suppressing output to a temp file
                 if python -m pytest --cov="$BACKEND_DIR/src" --cov-report=xml:"$status_dir/backend_coverage.xml" "$BACKEND_DIR/tests" > /dev/null 2>&1; then

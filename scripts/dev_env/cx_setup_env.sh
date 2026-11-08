@@ -13,7 +13,6 @@ NC='\033[0m' # No Color
 
 # Script directory and Project root
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
-PROJECT_ROOT="$(dirname "$(dirname "$SCRIPT_DIR")")"
 
 # Path to the environment manager script
 ENV_MANAGER_SCRIPT="$SCRIPT_DIR/cx_env_manager.sh"

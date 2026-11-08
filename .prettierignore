@@ -1,0 +1,4 @@
+# Helm templates are Go templates, not plain YAML. Prettier rewrites an unquoted
+# `{{ .Values.x }}` into `{ { .Values.x } }`, which breaks `helm lint` and
+# `helm template`. They are validated by the "Infrastructure Validation" job instead.
+infrastructure/kubernetes/templates/

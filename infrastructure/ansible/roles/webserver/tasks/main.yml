@@ -51,7 +51,7 @@
     - services
 
 - name: Open Nginx ports in SELinux
-  ansible.posix.seport:
+  community.general.seport:
     ports: "{{ item }}"
     proto: tcp
     setype: http_port_t
