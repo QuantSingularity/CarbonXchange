@@ -358,12 +358,10 @@ resource "aws_db_proxy" "main" {
     secret_arn  = aws_secretsmanager_secret.db_credentials.arn
   }
 
-  role_arn                     = aws_iam_role.db_proxy[0].arn
-  vpc_subnet_ids               = var.private_subnet_ids
-  require_tls                  = true
-  idle_client_timeout          = var.proxy_idle_client_timeout
-  max_connections_percent      = var.proxy_max_connections_percent
-  max_idle_connections_percent = var.proxy_max_idle_connections_percent
+  role_arn            = aws_iam_role.db_proxy[0].arn
+  vpc_subnet_ids      = var.private_subnet_ids
+  require_tls         = true
+  idle_client_timeout = var.proxy_idle_client_timeout
 
   tags = merge(var.common_tags, {
     Name = "${var.db_name}-${var.environment}-proxy"
@@ -514,16 +512,14 @@ resource "aws_s3_bucket_versioning" "database_backups" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "database_backups" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "database_backups" {
   count  = var.create_backup_bucket ? 1 : 0
   bucket = aws_s3_bucket.database_backups[0].id
 
-  server_side_encryption_configuration {
-    rule {
-      apply_server_side_encryption_by_default {
-        kms_master_key_id = var.kms_key_id != "" ? var.kms_key_id : aws_kms_key.database[0].arn
-        sse_algorithm     = "aws:kms"
-      }
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = var.kms_key_id != "" ? var.kms_key_id : aws_kms_key.database[0].arn
+      sse_algorithm     = "aws:kms"
     }
   }
 }

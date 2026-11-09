@@ -225,92 +225,17 @@ resource "aws_security_group" "alb" {
   })
 }
 
+# The app, database, Redis and monitoring security groups reference each other
+# (app -> db -> app, app -> redis -> app, db -> monitoring -> app). Rules that
+# point at another group's ID declared inline create a dependency cycle that
+# Terraform cannot resolve, so the groups below carry no inline rules and every
+# rule is a separate aws_vpc_security_group_*_rule resource further down.
+
 # Application Security Group
 resource "aws_security_group" "app" {
   name        = "${var.app_name}-${var.environment}-app-sg"
   description = "Security group for ${var.app_name} application in ${var.environment}"
   vpc_id      = var.vpc_id
-
-  # HTTP from ALB only
-  ingress {
-    from_port       = 80
-    to_port         = 80
-    protocol        = "tcp"
-    security_groups = [aws_security_group.alb.id]
-    description     = "HTTP from ALB"
-  }
-
-  # HTTPS from ALB only
-  ingress {
-    from_port       = 443
-    to_port         = 443
-    protocol        = "tcp"
-    security_groups = [aws_security_group.alb.id]
-    description     = "HTTPS from ALB"
-  }
-
-  # Application port from ALB
-  ingress {
-    from_port       = var.app_port
-    to_port         = var.app_port
-    protocol        = "tcp"
-    security_groups = [aws_security_group.alb.id]
-    description     = "Application port from ALB"
-  }
-
-  # SSH access (restricted)
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = var.allowed_ssh_cidrs
-    description = "SSH - Restricted to specific IPs"
-  }
-
-  # HTTPS outbound for package updates and external APIs
-  egress {
-    from_port   = 443
-    to_port     = 443
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-    description = "HTTPS outbound"
-  }
-
-  # HTTP outbound for package updates
-  egress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-    description = "HTTP outbound"
-  }
-
-  # DNS outbound
-  egress {
-    from_port   = 53
-    to_port     = 53
-    protocol    = "udp"
-    cidr_blocks = ["0.0.0.0/0"]
-    description = "DNS outbound"
-  }
-
-  # Database access
-  egress {
-    from_port       = 5432
-    to_port         = 5432
-    protocol        = "tcp"
-    security_groups = [aws_security_group.db.id]
-    description     = "PostgreSQL to database"
-  }
-
-  # Redis access
-  egress {
-    from_port       = 6379
-    to_port         = 6379
-    protocol        = "tcp"
-    security_groups = [aws_security_group.redis.id]
-    description     = "Redis access"
-  }
 
   tags = merge(var.common_tags, {
     Name = "${var.app_name}-${var.environment}-app-sg"
@@ -324,23 +249,6 @@ resource "aws_security_group" "db" {
   description = "Security group for ${var.app_name} database in ${var.environment}"
   vpc_id      = var.vpc_id
 
-  ingress {
-    from_port       = 5432
-    to_port         = 5432
-    protocol        = "tcp"
-    security_groups = [aws_security_group.app.id]
-    description     = "PostgreSQL from application"
-  }
-
-  # Backup and monitoring access
-  ingress {
-    from_port       = 5432
-    to_port         = 5432
-    protocol        = "tcp"
-    security_groups = [aws_security_group.monitoring.id]
-    description     = "PostgreSQL from monitoring"
-  }
-
   tags = merge(var.common_tags, {
     Name = "${var.app_name}-${var.environment}-db-sg"
     Type = "security"
@@ -352,14 +260,6 @@ resource "aws_security_group" "redis" {
   name        = "${var.app_name}-${var.environment}-redis-sg"
   description = "Security group for ${var.app_name} Redis in ${var.environment}"
   vpc_id      = var.vpc_id
-
-  ingress {
-    from_port       = 6379
-    to_port         = 6379
-    protocol        = "tcp"
-    security_groups = [aws_security_group.app.id]
-    description     = "Redis from application"
-  }
 
   tags = merge(var.common_tags, {
     Name = "${var.app_name}-${var.environment}-redis-sg"
@@ -373,36 +273,175 @@ resource "aws_security_group" "monitoring" {
   description = "Security group for ${var.app_name} monitoring in ${var.environment}"
   vpc_id      = var.vpc_id
 
-  # Prometheus metrics
-  ingress {
-    from_port       = 9090
-    to_port         = 9090
-    protocol        = "tcp"
-    security_groups = [aws_security_group.app.id]
-    description     = "Prometheus metrics"
-  }
-
-  # Grafana
-  ingress {
-    from_port   = 3000
-    to_port     = 3000
-    protocol    = "tcp"
-    cidr_blocks = var.monitoring_access_cidrs
-    description = "Grafana access"
-  }
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-    description = "Allow all outbound traffic"
-  }
-
   tags = merge(var.common_tags, {
     Name = "${var.app_name}-${var.environment}-monitoring-sg"
     Type = "security"
   })
+}
+
+# ---------------------------------------------------------------------------
+# Application security group rules
+# ---------------------------------------------------------------------------
+
+# HTTP from ALB only
+resource "aws_vpc_security_group_ingress_rule" "app_http_from_alb" {
+  security_group_id            = aws_security_group.app.id
+  referenced_security_group_id = aws_security_group.alb.id
+  ip_protocol                  = "tcp"
+  from_port                    = 80
+  to_port                      = 80
+  description                  = "HTTP from ALB"
+}
+
+# HTTPS from ALB only
+resource "aws_vpc_security_group_ingress_rule" "app_https_from_alb" {
+  security_group_id            = aws_security_group.app.id
+  referenced_security_group_id = aws_security_group.alb.id
+  ip_protocol                  = "tcp"
+  from_port                    = 443
+  to_port                      = 443
+  description                  = "HTTPS from ALB"
+}
+
+# Application port from ALB
+resource "aws_vpc_security_group_ingress_rule" "app_port_from_alb" {
+  security_group_id            = aws_security_group.app.id
+  referenced_security_group_id = aws_security_group.alb.id
+  ip_protocol                  = "tcp"
+  from_port                    = var.app_port
+  to_port                      = var.app_port
+  description                  = "Application port from ALB"
+}
+
+# SSH access (restricted)
+resource "aws_vpc_security_group_ingress_rule" "app_ssh" {
+  for_each = toset(var.allowed_ssh_cidrs)
+
+  security_group_id = aws_security_group.app.id
+  cidr_ipv4         = each.value
+  ip_protocol       = "tcp"
+  from_port         = 22
+  to_port           = 22
+  description       = "SSH - Restricted to specific IPs"
+}
+
+# HTTPS outbound for package updates and external APIs
+resource "aws_vpc_security_group_egress_rule" "app_https_out" {
+  security_group_id = aws_security_group.app.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
+  description       = "HTTPS outbound"
+}
+
+# HTTP outbound for package updates
+resource "aws_vpc_security_group_egress_rule" "app_http_out" {
+  security_group_id = aws_security_group.app.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 80
+  to_port           = 80
+  description       = "HTTP outbound"
+}
+
+# DNS outbound
+resource "aws_vpc_security_group_egress_rule" "app_dns_out" {
+  security_group_id = aws_security_group.app.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "udp"
+  from_port         = 53
+  to_port           = 53
+  description       = "DNS outbound"
+}
+
+# Database access
+resource "aws_vpc_security_group_egress_rule" "app_to_db" {
+  security_group_id            = aws_security_group.app.id
+  referenced_security_group_id = aws_security_group.db.id
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
+  description                  = "PostgreSQL to database"
+}
+
+# Redis access
+resource "aws_vpc_security_group_egress_rule" "app_to_redis" {
+  security_group_id            = aws_security_group.app.id
+  referenced_security_group_id = aws_security_group.redis.id
+  ip_protocol                  = "tcp"
+  from_port                    = 6379
+  to_port                      = 6379
+  description                  = "Redis access"
+}
+
+# ---------------------------------------------------------------------------
+# Database security group rules
+# ---------------------------------------------------------------------------
+
+resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+  security_group_id            = aws_security_group.db.id
+  referenced_security_group_id = aws_security_group.app.id
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
+  description                  = "PostgreSQL from application"
+}
+
+# Backup and monitoring access
+resource "aws_vpc_security_group_ingress_rule" "db_from_monitoring" {
+  security_group_id            = aws_security_group.db.id
+  referenced_security_group_id = aws_security_group.monitoring.id
+  ip_protocol                  = "tcp"
+  from_port                    = 5432
+  to_port                      = 5432
+  description                  = "PostgreSQL from monitoring"
+}
+
+# ---------------------------------------------------------------------------
+# Redis security group rules
+# ---------------------------------------------------------------------------
+
+resource "aws_vpc_security_group_ingress_rule" "redis_from_app" {
+  security_group_id            = aws_security_group.redis.id
+  referenced_security_group_id = aws_security_group.app.id
+  ip_protocol                  = "tcp"
+  from_port                    = 6379
+  to_port                      = 6379
+  description                  = "Redis from application"
+}
+
+# ---------------------------------------------------------------------------
+# Monitoring security group rules
+# ---------------------------------------------------------------------------
+
+# Prometheus metrics
+resource "aws_vpc_security_group_ingress_rule" "monitoring_prometheus_from_app" {
+  security_group_id            = aws_security_group.monitoring.id
+  referenced_security_group_id = aws_security_group.app.id
+  ip_protocol                  = "tcp"
+  from_port                    = 9090
+  to_port                      = 9090
+  description                  = "Prometheus metrics"
+}
+
+# Grafana
+resource "aws_vpc_security_group_ingress_rule" "monitoring_grafana" {
+  for_each = toset(var.monitoring_access_cidrs)
+
+  security_group_id = aws_security_group.monitoring.id
+  cidr_ipv4         = each.value
+  ip_protocol       = "tcp"
+  from_port         = 3000
+  to_port           = 3000
+  description       = "Grafana access"
+}
+
+resource "aws_vpc_security_group_egress_rule" "monitoring_all_out" {
+  security_group_id = aws_security_group.monitoring.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "-1"
+  description       = "Allow all outbound traffic"
 }
 
 # CloudTrail for audit logging
@@ -459,16 +498,14 @@ resource "aws_s3_bucket_versioning" "cloudtrail" {
   }
 }
 
-resource "aws_s3_bucket_encryption" "cloudtrail" {
+resource "aws_s3_bucket_server_side_encryption_configuration" "cloudtrail" {
   count  = var.enable_cloudtrail ? 1 : 0
   bucket = aws_s3_bucket.cloudtrail[0].id
 
-  server_side_encryption_configuration {
-    rule {
-      apply_server_side_encryption_by_default {
-        kms_master_key_id = aws_kms_key.main.arn
-        sse_algorithm     = "aws:kms"
-      }
+  rule {
+    apply_server_side_encryption_by_default {
+      kms_master_key_id = aws_kms_key.main.arn
+      sse_algorithm     = "aws:kms"
     }
   }
 }

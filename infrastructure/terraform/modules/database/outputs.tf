@@ -205,7 +205,7 @@ output "cloudwatch_log_group_arns" {
 # Monitoring
 output "monitoring_role_arn" {
   description = "ARN of the monitoring IAM role"
-  value       = var.monitoring_interval > 0 || (var.create_read_replica && var.read_replica_monitoring_interval > 0) ? aws_iam_role.enhanced_monitoring[0].arn : null
+  value       = var.monitoring_interval > 0 || (var.create_read_replica && var.read_replica_monitoring_interval > 0) ? aws_iam_role.monitoring[0].arn : null
 }
 
 # Backup S3 Bucket
