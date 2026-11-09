@@ -532,6 +532,8 @@ resource "aws_s3_bucket_lifecycle_configuration" "database_backups" {
     id     = "backup_lifecycle"
     status = "Enabled"
 
+    filter {}
+
     transition {
       days          = 30
       storage_class = "STANDARD_IA"
@@ -548,7 +550,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "database_backups" {
     }
 
     expiration {
-      days = var.backup_retention_period * 365 # Convert years to days
+      days = var.backup_archive_retention_days
     }
 
     noncurrent_version_expiration {

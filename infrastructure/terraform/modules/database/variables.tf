@@ -147,12 +147,22 @@ variable "kms_deletion_window" {
 
 # Backup Configuration
 variable "backup_retention_period" {
-  description = "Number of days to retain automated backups"
+  description = "Number of days RDS retains automated backups (AWS allows at most 35). Long-term compliance retention is controlled by backup_archive_retention_days."
   type        = number
-  default     = 2555 # 7 years for financial compliance
+  default     = 35
   validation {
     condition     = var.backup_retention_period >= 0 && var.backup_retention_period <= 35
     error_message = "Backup retention period must be between 0 and 35 days."
+  }
+}
+
+variable "backup_archive_retention_days" {
+  description = "Number of days backups in the S3 backup bucket are retained before expiring (2555 days = 7 years for financial compliance)"
+  type        = number
+  default     = 2555
+  validation {
+    condition     = var.backup_archive_retention_days >= 366
+    error_message = "Backup archive retention must be at least 366 days (objects transition to DEEP_ARCHIVE after 365 days)."
   }
 }
 

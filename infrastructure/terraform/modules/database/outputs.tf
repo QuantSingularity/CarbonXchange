@@ -265,7 +265,7 @@ output "compliance_status" {
     encryption_at_rest             = aws_db_instance.main.storage_encrypted
     encryption_in_transit          = true # Enforced via parameter group
     audit_logging_enabled          = contains(var.enabled_cloudwatch_logs_exports, "audit")
-    backup_retention_compliant     = aws_db_instance.main.backup_retention_period >= 2555
+    backup_retention_compliant     = var.create_backup_bucket && var.backup_archive_retention_days >= 2555
     multi_az_enabled               = aws_db_instance.main.multi_az
     deletion_protection_enabled    = aws_db_instance.main.deletion_protection
     performance_monitoring_enabled = aws_db_instance.main.performance_insights_enabled
@@ -343,7 +343,7 @@ output "network_configuration" {
     availability_zone      = aws_db_instance.main.availability_zone
     publicly_accessible    = aws_db_instance.main.publicly_accessible
     port                   = aws_db_instance.main.port
-    proxy_vpc_id           = var.create_db_proxy ? aws_db_proxy.main[0].vpc_id : null
+    proxy_vpc_id           = var.create_db_proxy ? aws_db_subnet_group.main.vpc_id : null
   }
 }
 
