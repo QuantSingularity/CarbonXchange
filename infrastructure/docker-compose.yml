@@ -1,5 +1,3 @@
-version: "3.9"
-
 # CarbonXchange local development stack
 # Usage:
 #   docker compose up                  # start all services

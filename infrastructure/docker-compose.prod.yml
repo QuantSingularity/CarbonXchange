@@ -1,5 +1,3 @@
-version: "3.9"
-
 # Production overrides. Usage:
 #   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
 
@@ -33,6 +31,9 @@ services:
           memory: 1G
 
   backend:
+    # The base file pins container_name for local development. Compose cannot
+    # give several replicas the same name, so drop it for the scaled service.
+    container_name: !reset null
     environment:
       FLASK_ENV: production
       LOG_LEVEL: warn
@@ -58,6 +59,8 @@ services:
         awslogs-stream-prefix: "backend"
 
   frontend:
+    # See backend: a fixed container_name is incompatible with replicas.
+    container_name: !reset null
     deploy:
       replicas: 2
       resources:
